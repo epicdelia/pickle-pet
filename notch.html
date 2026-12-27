@@ -60,6 +60,16 @@
                background:#8be35c;box-shadow:0 0 8px #8be35c;transition:background .3s}
   body.tucked.busy #perch:after{animation:pulse 1.2s ease-in-out infinite}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+  /* pomodoro countdown pill + bubble action links */
+  #pomo{position:absolute;top:16px;right:calc(50% + 34px);height:17px;border-radius:9px;
+        background:#d9534f;color:#fff;font-weight:700;font-size:11px;display:none;
+        align-items:center;justify-content:center;padding:0 7px;
+        border:2px solid #0b0f0b;box-shadow:0 1px 4px #000a;font-variant-numeric:tabular-nums}
+  #pomo.on{display:flex}
+  #pomo.break{background:#3f8ac2}
+  body.tucked #pomo{display:none}
+  #bubble [data-act]{color:#9fe87c;text-decoration:underline;cursor:pointer;font-weight:600}
 .sleep-mouth{display:none}.scientist{transform-origin:150px 290px;animation:breathe 3.8s ease-in-out infinite}.hair{transform-origin:150px 50px;animation:hair 4s ease-in-out infinite}.goggles{transform-origin:150px 110px;animation:goggle 5s ease-in-out infinite}.eyes{transform-origin:150px 111px;animation:blink 5.6s infinite}.pupils{transform:translate(var(--look-x,0px),var(--look-y,0px));transition:transform .18s}.arm-right{transform-origin:205px 213px;animation:hand 4s ease-in-out infinite}.arm-left{transform-origin:96px 210px;animation:hand 4s ease-in-out infinite reverse}.coding .scientist{animation:working 1.2s ease-in-out infinite}.coding .arm-left{animation:tinker .55s ease-in-out infinite alternate}.coding .arm-right{animation:tinker .55s .25s ease-in-out infinite alternate-reverse}.sleeping .scientist{animation:doze 5s ease-in-out infinite}.sleeping .eyes{animation:none;transform:scaleY(.12)}.sleeping .grin{display:none}.sleeping .sleep-mouth{display:block}.sleeping .arm-right,.sleeping .arm-left{animation:none}.panic .scientist{animation:frazzle .55s ease-in-out infinite}.panic .hair{animation:hair .3s ease-in-out infinite}.waving .arm-right{animation:wave .35s ease-in-out 5}.paused *, .paused *:before,.paused *:after{animation-play-state:paused!important}.paused .pupils{transform:none}.offline .scientist{animation:none;opacity:.7}@keyframes breathe{50%{transform:translateY(-4px) rotate(-1deg)}}@keyframes hair{50%{transform:rotate(4deg)}}@keyframes goggle{50%{transform:rotate(2deg) translateY(1px)}}@keyframes blink{0%,91%,97%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}@keyframes hand{50%{transform:rotate(5deg)}}@keyframes working{50%{transform:translateY(-5px) rotate(1.5deg)}}@keyframes tinker{to{transform:rotate(10deg)}}@keyframes doze{50%{transform:rotate(-5deg) translateY(4px)}}@keyframes frazzle{25%{transform:rotate(-1.2deg)}75%{transform:rotate(1.2deg) translateY(-2px)}}@keyframes wave{50%{transform:rotate(-20deg)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 #pet{width:104px;height:118px}.busy .scientist{animation:working 1.2s ease-in-out infinite}.busy .arm-left{animation:tinker .55s ease-in-out infinite alternate}.busy .arm-right{animation:tinker .55s .25s ease-in-out infinite alternate-reverse}
 
@@ -110,6 +120,7 @@ body.quiet #badge,body.quiet #bubble:not(.deliberate){display:none!important}bod
 </g></svg>
 
   <span id="badge" aria-label="Active T3 runs">0</span>
+  <span id="pomo" aria-label="Pomodoro timer"></span>
   <div id="bubble"></div>
 </div>
 
@@ -300,24 +311,69 @@ function autoPeek() {               // pop out when something needs attention �
 }
 
 function statusReport() {
-  if (comfortQuiet) { say('Quiet time · Double-click for comfort tools', false, 4000, false, true); return; }
+  const pomoBit = pomo
+    ? ' · <span data-act="pomo-stop">⏹ stop 🍅</span>'
+    : ' · <span data-act="pomo-start">🍅 25m</span>';
+  if (comfortQuiet) {
+    say('Quiet time · Double-click for comfort tools' + pomoBit, false, 8000, false, true);
+    return;
+  }
   const d = lastData || {};
   const active = (d.active || []).length;
   const waiting = (d.waiting_on_you || []).length;
   const summary = waiting ? `${waiting} waiting for you · ${active} running`
     : active ? `${active} running` : 'All quiet';
-  say(summary + ' · Double-click for details', false, 4000, false, true);
+  say(summary + pomoBit + ' · Double-click for details', false, 8000, false, true);
 }
+
+// --- pomodoro: appears only via the status bubble when the pet is clicked ---
+const POMO_KEY = 'picklepet-pomo';
+let pomo = null;
+try { pomo = JSON.parse(localStorage.getItem(POMO_KEY)); } catch (e) {}
+
+function pomoSet(p) {
+  pomo = p;
+  if (p) localStorage.setItem(POMO_KEY, JSON.stringify(p));
+  else localStorage.removeItem(POMO_KEY);
+  renderPomo();
+}
+
+function renderPomo() {
+  const el = $('pomo');
+  if (!pomo) { el.classList.remove('on', 'break'); return; }
+  const left = pomo.endsAt - Date.now();
+  if (left <= 0) {
+    const was = pomo.phase;
+    pomoSet(null);
+    if (was === 'work') {
+      say('🍅 Pomodoro done! <span data-act="pomo-break">Take 5</span> or ' +
+          '<span data-act="pomo-start">go again</span>', false, 25000, false, true);
+      post('notify', {title: '🍅 Pomodoro done', body: '25 minutes down. Take 5?', sound: 'Glass'});
+    } else {
+      say('☕ Break over. <span data-act="pomo-start">Start 25m</span>?', false, 25000, false, true);
+      post('notify', {title: '☕ Break over', body: 'Back to it?', sound: 'Glass'});
+    }
+    return;
+  }
+  el.textContent = '🍅 ' + Math.floor(left / 60000) + ':' +
+    String(Math.floor(left % 60000 / 1000)).padStart(2, '0');
+  el.classList.add('on');
+  el.classList.toggle('break', pomo.phase === 'break');
+}
+setInterval(renderPomo, 1000);
+renderPomo();
 
 // Hover is quiet: dismiss existing text and suppress automatic bubbles until
 // the pointer leaves. A deliberate click still gives a brief status summary.
 $('wrap').addEventListener('mouseenter', () => {
   pointerOverPet = true;
+  if ($('bubble').classList.contains('deliberate')) return; // keep actionable bubbles
   clearTimeout(bubbleTimer);
   $('bubble').classList.remove('show');
 });
 $('wrap').addEventListener('mouseleave', () => {
   pointerOverPet = false;
+  if ($('bubble').classList.contains('deliberate')) return;
   clearTimeout(bubbleTimer);
   $('bubble').classList.remove('show');
 });
@@ -328,6 +384,22 @@ let downX = 0, downY = 0, clickTimer = null;
 document.addEventListener('mousedown', e => { downX = e.screenX; downY = e.screenY; });
 document.addEventListener('click', e => {
   if (Math.abs(e.screenX - downX) > 5 || Math.abs(e.screenY - downY) > 5) return; // was a drag
+  const act = e.target.closest && e.target.closest('[data-act]');
+  if (act) {
+    clearTimeout(clickTimer);
+    const a = act.dataset.act;
+    if (a === 'pomo-start') {
+      pomoSet({phase: 'work', endsAt: Date.now() + 25 * 60000});
+      say('🍅 25 minutes. Go.', false, 3000, false, true);
+    } else if (a === 'pomo-break') {
+      pomoSet({phase: 'break', endsAt: Date.now() + 5 * 60000});
+      say('☕ 5 minutes off.', false, 3000, false, true);
+    } else if (a === 'pomo-stop') {
+      pomoSet(null);
+      say('🍅 Stopped.', false, 2500, false, true);
+    }
+    return;
+  }
   const onPerch = e.target.id === 'perch';
   clearTimeout(clickTimer);
   clickTimer = setTimeout(() => {
