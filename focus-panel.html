@@ -1,0 +1,24 @@
+<section id="focusLab" class="focus-lab" aria-labelledby="focusHeading">
+ <div class="section-head"><div><span class="eyebrow">One thing at a time</span><h2 id="focusHeading">Your next small step</h2></div><span class="fine">Saved in this browser · stays on this Mac</span></div>
+ <p id="focusStorage" class="focus-warning" role="status" hidden></p>
+ <div id="focusMessage" class="focus-message" role="status">No rush. Pick something small enough to begin.</div>
+ <div class="focus-grid">
+ <div class="focus-main">
+  <label for="focusTask">The one thing I’m working on</label><input id="focusTask" maxlength="240" placeholder="e.g. Fix the login button" autocomplete="off">
+  <label for="focusDone">I’ll call it done when…</label><input id="focusDone" maxlength="240" placeholder="e.g. Clicking it opens the sign-in page" autocomplete="off">
+  <label for="focusStep">My next tiny action</label><input id="focusStep" maxlength="300" placeholder="e.g. Open the file containing the button" autocomplete="off">
+  <div class="actions"><button id="focusHelp">Help me start</button><button id="focusDistracted">Got distracted</button><button id="focusComplete" class="primary">I finished it</button></div>
+  <div id="focusWin" class="focus-win" hidden><b>That counts. Nicely done.</b><p id="focusWinText"></p><button id="focusNext">Choose another small task</button> <button id="focusWinBreak">Take a break</button></div>
+ </div>
+ <div class="focus-clock">
+  <span class="eyebrow" id="focusTimerLabel">A little time to begin</span><div id="focusTimer" aria-live="off">10:00</div><p id="focusTimerState" class="fine">Optional timer. Stopping early is allowed.</p>
+  <div class="actions"><button id="focusTwo">Try 2 minutes</button><button id="focusTen" class="primary">Focus for 10 minutes</button><button id="focusPause" hidden>Pause timer</button><button id="focusStop" hidden>End session</button></div>
+  <label for="focusCheckEvery">Gentle check-in while focusing</label><select id="focusCheckEvery"><option value="0">Off</option><option value="5">Every 5 minutes</option><option value="10" selected>Every 10 minutes</option><option value="20">Every 20 minutes</option></select>
+  <p class="fine">Check-ins appear here while this page is open. If you leave, one reminder waits for your return. No sounds or system notifications.</p>
+ </div></div>
+ <div id="focusCheck" class="focus-check" role="region" aria-label="Gentle check-in" hidden><b id="focusCheckText">Still on this, stuck, or taking a break?</b><div class="actions"><button id="focusStill">Still on it</button><button id="focusStuck">I’m stuck</button><button id="focusCheckBreak">Taking a break</button><button id="focusDismiss">Dismiss</button></div></div>
+ <div class="focus-grid focus-bottom">
+ <details id="focusParking"><summary>Distraction parking lot <span id="focusParkCount">(0)</span></summary><p class="fine">Save the thought. Your current task stays put.</p><form id="focusParkForm"><label for="focusThought">A thought for later</label><div class="focus-inline"><input id="focusThought" maxlength="300" placeholder="Oh, I should also…" autocomplete="off"><button type="submit">Park it</button></div></form><ul id="focusParkList"></ul><p id="focusParkEmpty" class="fine">Nothing parked. There’s room when you need it.</p></details>
+ <details id="focusBreak"><summary>Leave yourself a way back</summary><label for="focusWas">I was doing…</label><input id="focusWas" maxlength="300" autocomplete="off"><label for="focusReturnStep">When I return, I’ll…</label><input id="focusReturnStep" maxlength="300" autocomplete="off" placeholder="The smallest next action"><div class="actions"><button id="focusSaveBreak">Save note &amp; take a break</button><button id="focusReturn" hidden>I’m back</button></div><p class="fine">Your task and paused timer will still be here. Resume only when you’re ready.</p></details>
+ </div>
+</section>

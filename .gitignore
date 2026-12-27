@@ -1,0 +1,21 @@
+# Personal data — never ships (examples/ holds the templates)
+/reminders.json
+/goals.json
+/screentime-config.json
+/screentime.json
+/journal-count.json
+/reminder-state.json
+/comfort-settings.json
+
+# Generated / runtime
+build/
+notchpet
+notchpet-next
+/usage.html
+server.log
+notch.log
+/reminder-state.json
+__pycache__/
+backups/
+.desktop-instance.lock
+.DS_Store

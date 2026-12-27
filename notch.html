@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pickle notch pet</title>
+<style>
+  html,body{margin:0;background:transparent;overflow:hidden;
+            font:12px/1.3 system-ui,-apple-system,sans-serif;
+            -webkit-user-select:none;user-select:none;cursor:default}
+  #wrap{position:relative;width:100vw;height:100vh;display:flex;
+        flex-direction:column;align-items:center}
+
+  /* little perch hanging from the notch */
+  #perch{width:120px;height:10px;background:#111;border-radius:0 0 10px 10px;
+         box-shadow:0 2px 8px #0008}
+
+  #pet{width:52px;margin-top:-2px;transform-origin:50% 0;
+       filter:drop-shadow(0 3px 5px #0009);animation:sway 4s ease-in-out infinite}
+  @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+  .busy #pet{animation:wiggle .8s ease-in-out infinite}
+  @keyframes wiggle{0%,100%{transform:rotate(-5deg) translateY(0)}
+                    25%{transform:rotate(4deg) translateY(2px)}
+                    75%{transform:rotate(5deg) translateY(1px)}}
+  .party #pet{animation:party .45s ease-in-out 6}
+  @keyframes party{0%,100%{transform:rotate(0) scale(1)}
+                   50%{transform:rotate(10deg) scale(1.12)}}
+  .blink{animation:blink 4.5s infinite;transform-origin:center}
+  @keyframes blink{0%,94%,100%{transform:scaleY(1)}96%,98%{transform:scaleY(.1)}}
+
+  #badge{position:absolute;top:16px;left:calc(50% + 34px);min-width:17px;height:17px;
+         border-radius:9px;background:#49b33c;color:#fff;font-weight:700;font-size:11px;
+         display:none;align-items:center;justify-content:center;padding:0 4px;
+         border:2px solid #0b0f0b;box-shadow:0 1px 4px #000a}
+  .busy #badge{display:flex}
+  .failed #badge{background:#d9534f}
+
+  #bubble{margin-top:4px;max-width:92vw;background:#1e2e20ee;color:#eaf5e6;
+          border:1px solid #33472f;border-radius:10px;padding:5px 10px;
+          text-align:center;opacity:0;transition:opacity .3s;
+          box-shadow:0 4px 12px #000a;white-space:nowrap;overflow:hidden;
+          text-overflow:ellipsis}
+  #bubble.show{opacity:1}
+  #bubble b{color:#9fe87c}
+  #bubble.bad b{color:#ff9b96}
+  #bubble.long{white-space:normal;text-align:left;max-width:340px;line-height:1.45}
+
+  /* tuck into the notch */
+  #wrap{cursor:pointer}
+  #pet{transition:transform .3s ease, opacity .3s ease}
+  body.tucked #pet{transform:translateY(-160px);opacity:0}
+  body.tucked #badge,body.tucked #bubble{display:none!important}
+  #perch{position:relative;transition:all .3s}
+  /* tucked: an obvious glowing handle poking out under the notch */
+  body.tucked #perch{width:96px;height:16px;background:#223622;
+                     border:2px solid #538a42;border-top:none;
+                     border-radius:0 0 14px 14px;
+                     box-shadow:0 2px 10px #000c, 0 0 10px #49b33c66}
+  body.tucked #perch:after{content:'';position:absolute;left:50%;top:50%;
+               transform:translate(-50%,-50%);width:38px;height:6px;border-radius:3px;
+               background:#8be35c;box-shadow:0 0 8px #8be35c;transition:background .3s}
+  body.tucked.busy #perch:after{animation:pulse 1.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.sleep-mouth{display:none}.scientist{transform-origin:150px 290px;animation:breathe 3.8s ease-in-out infinite}.hair{transform-origin:150px 50px;animation:hair 4s ease-in-out infinite}.goggles{transform-origin:150px 110px;animation:goggle 5s ease-in-out infinite}.eyes{transform-origin:150px 111px;animation:blink 5.6s infinite}.pupils{transform:translate(var(--look-x,0px),var(--look-y,0px));transition:transform .18s}.arm-right{transform-origin:205px 213px;animation:hand 4s ease-in-out infinite}.arm-left{transform-origin:96px 210px;animation:hand 4s ease-in-out infinite reverse}.coding .scientist{animation:working 1.2s ease-in-out infinite}.coding .arm-left{animation:tinker .55s ease-in-out infinite alternate}.coding .arm-right{animation:tinker .55s .25s ease-in-out infinite alternate-reverse}.sleeping .scientist{animation:doze 5s ease-in-out infinite}.sleeping .eyes{animation:none;transform:scaleY(.12)}.sleeping .grin{display:none}.sleeping .sleep-mouth{display:block}.sleeping .arm-right,.sleeping .arm-left{animation:none}.panic .scientist{animation:frazzle .55s ease-in-out infinite}.panic .hair{animation:hair .3s ease-in-out infinite}.waving .arm-right{animation:wave .35s ease-in-out 5}.paused *, .paused *:before,.paused *:after{animation-play-state:paused!important}.paused .pupils{transform:none}.offline .scientist{animation:none;opacity:.7}@keyframes breathe{50%{transform:translateY(-4px) rotate(-1deg)}}@keyframes hair{50%{transform:rotate(4deg)}}@keyframes goggle{50%{transform:rotate(2deg) translateY(1px)}}@keyframes blink{0%,91%,97%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}@keyframes hand{50%{transform:rotate(5deg)}}@keyframes working{50%{transform:translateY(-5px) rotate(1.5deg)}}@keyframes tinker{to{transform:rotate(10deg)}}@keyframes doze{50%{transform:rotate(-5deg) translateY(4px)}}@keyframes frazzle{25%{transform:rotate(-1.2deg)}75%{transform:rotate(1.2deg) translateY(-2px)}}@keyframes wave{50%{transform:rotate(-20deg)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+#pet{width:104px;height:118px}.busy .scientist{animation:working 1.2s ease-in-out infinite}.busy .arm-left{animation:tinker .55s ease-in-out infinite alternate}.busy .arm-right{animation:tinker .55s .25s ease-in-out infinite alternate-reverse}
+
+body.quiet #badge,body.quiet #bubble:not(.deliberate){display:none!important}body.quiet #pet,body.quiet .scientist{animation:sway 9s ease-in-out infinite}body.quiet .arm-left,body.quiet .arm-right,body.quiet .hair,body.quiet #perch:after{animation:none!important}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="perch"></div>
+<svg id="pet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" role="img" aria-label="Dr. Dill, a frazzled pickle scientist with copper goggles, wild hair, a lab coat and orange gloves">
+<defs>
+ <linearGradient id="skin" x1="0" x2="1" y2=".3"><stop stop-color="#467d25"/><stop offset=".4" stop-color="#a8d354"/><stop offset=".72" stop-color="#81b63d"/><stop offset="1" stop-color="#4d8527"/></linearGradient>
+ <linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#e7fff1"/><stop offset="1" stop-color="#80c8b4"/></linearGradient>
+ <linearGradient id="coat" x2="1" y2=".4"><stop stop-color="#fff9e5"/><stop offset="1" stop-color="#b8c9b9"/></linearGradient>
+ <linearGradient id="copper" x2="1" y2="1"><stop stop-color="#f3c17f"/><stop offset=".5" stop-color="#b37542"/><stop offset="1" stop-color="#6e442b"/></linearGradient>
+</defs>
+<ellipse class="pet-shadow" cx="153" cy="320" rx="69" ry="11" fill="#132218" opacity=".22"/>
+<g class="scientist" stroke="#283b27" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+ <g class="boot-left"><path d="M111 284l-2 23-13 2q-13 2-11 11h48l-1-35" fill="#5c4739"/><path d="M88 320h46M109 305l17 2m-18-10 17 2" fill="none" stroke="#b89c74" stroke-width="3"/></g>
+ <g class="boot-right"><path d="M167 285l-1 29q3 8 19 8h29q2-13-15-15l-8-23" fill="#5c4739"/><path d="M169 321h44m-41-17 16-2m-16-6 14-2" fill="none" stroke="#b89c74" stroke-width="3"/></g>
+ <g class="arm-right"><path d="M198 206q32-5 39-32l17 7q-2 48-49 51" fill="url(#coat)"/><path d="M232 177l21 9 5-12-21-9z" fill="#afc4b7"/>
+  <path d="M240 167q-6-9-1-13l6 5-5-26q0-9 6-6l7 25 4-23q4-7 8-1l-1 25q8-10 12-4l-9 18q-5 13-17 9z" fill="#e79943"/><path d="m247 157 11 7m-15-4q-4 9 5 12" fill="none" stroke="#a76532" stroke-width="2"/>
+ </g>
+ <g class="arm-left"><path d="M102 202q-38-4-49 25l16 13q13-17 37-14" fill="url(#coat)"/><path d="m51 224 21 13-7 11-21-12z" fill="#afc4b7"/>
+  <path d="M47 234q-16-1-21 8l-2 14q0 7 6 5l4-11q-2 21 5 20l6-17q-1 21 6 17l5-19q6 13 10 7l-3-17z" fill="#e79943"/><path d="m34 244 15 3" fill="none" stroke="#a76532" stroke-width="2"/>
+ </g>
+ <path d="M151 38C108 34 86 66 83 118l-4 95q0 74 66 84 65 5 72-68l-3-93q0-86-63-98z" fill="url(#skin)"/>
+ <path d="M107 78q-18 32-17 88" fill="none" stroke="#d0ec86" stroke-width="7" opacity=".65"/>
+ <g fill="#629331" stroke="#497829" stroke-width="1.5"><ellipse cx="111" cy="68" rx="5" ry="4"/><ellipse cx="181" cy="64" rx="4" ry="6"/><ellipse cx="200" cy="157" rx="5" ry="7"/><ellipse cx="94" cy="174" rx="4" ry="5"/><ellipse cx="167" cy="212" rx="5" ry="4"/><ellipse cx="143" cy="247" rx="4" ry="6"/></g>
+ <g class="hair" fill="#e4ece0"><path d="m113 51-15-23 28 11-4-25 23 21 9-24 12 24 23-17-6 26 24-2-16 18q-37-20-78-9z"/><path d="m129 40 7 7m26-13-3 12" stroke="#9daea0" stroke-width="2"/></g>
+ <path d="M87 104q65-24 125 0l1 16q-63-23-127-1z" fill="#5b4736"/>
+ <g class="goggles">
+  <circle cx="121" cy="112" r="32" fill="url(#copper)"/><circle cx="181" cy="107" r="29" fill="url(#copper)"/>
+  <circle cx="121" cy="112" r="25" fill="url(#glass)" stroke-width="2"/><circle cx="181" cy="107" r="22" fill="url(#glass)" stroke-width="2"/>
+  <path d="M151 106q3-7 5 0" fill="none" stroke-width="5"/>
+  <g class="eyes" stroke="none"><g class="pupils"><ellipse cx="125" cy="114" rx="6" ry="10" fill="#25372d"/><ellipse cx="177" cy="107" rx="5" ry="8" fill="#25372d"/><circle cx="127" cy="111" r="2" fill="#fff"/><circle cx="179" cy="104" r="2" fill="#fff"/></g></g>
+  <g fill="none" stroke="#fff" opacity=".7" stroke-width="3"><path d="m107 98 8-5m-9 14 15-15M169 95l7-4"/></g>
+  <g fill="#fff0c3" stroke="none"><circle cx="121" cy="84" r="2"/><circle cx="121" cy="140" r="2"/><circle cx="181" cy="82" r="2"/><circle cx="181" cy="132" r="2"/></g>
+ </g>
+ <path d="m143 133-5 17q9 7 18 0" fill="#9dc64e"/>
+ <path d="M114 156q18-5 24 4m35-11 15 5" fill="none" stroke="#51732f" stroke-width="2"/>
+ <path class="grin" d="M119 165q30 21 61-4-6 34-30 30-17-1-31-26z" fill="#382e26"/><path class="grin" d="m126 170 10 4 1 9-7-3zm28 7 10-4-1 9-9 3z" fill="#fff4d8" stroke-width="1.5"/>
+ <path class="sleep-mouth" d="M137 176q12-8 24 0" fill="none"/>
+ <path d="m98 194 30 11 20 88q-42 0-57-25z" fill="url(#coat)"/><path d="m196 191-31 15-17 87q42 0 59-28z" fill="url(#coat)"/>
+ <path d="m100 194 27 11-8 14 13 9-7 28m69-65-29 15 9 15-13 9 8 26" fill="none" stroke="#809883" stroke-width="2"/>
+ <path d="m180 234 19-2-1 22q-8 8-17 0z" fill="#e4eddd" stroke-width="2"/>
+ <path d="m185 238-1-14m7 14 1-16" stroke="#ba6b3c" stroke-width="3"/><circle cx="150" cy="233" r="3" fill="#e6c25d"/>
+</g></svg>
+
+  <span id="badge" aria-label="Active T3 runs">0</span>
+  <div id="bubble"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const seen = new Set();      // finished run_ids already announced
+const seenWaits = new Set(); // runtime requests already announced
+let first = true;
+let bubbleTimer = null;
+let pointerOverPet = false;
+let comfortQuiet = true;
+async function refreshComfort() {
+  try {
+    const r = await fetch('/comfort.json', {cache: 'no-store'});
+    if (!r.ok) throw new Error('Unavailable');
+    const settings = await r.json();
+    comfortQuiet = settings.quiet_until * 1000 > Date.now();
+  } catch (_) { comfortQuiet = true; }
+  document.body.classList.toggle('quiet', comfortQuiet);
+  if (comfortQuiet) { clearTimeout(bubbleTimer); $('bubble').classList.remove('show'); }
+}
+let lastData = null;
+let lastNag = 0;
+let lastScreen = null;
+let lastLife = null;
+let lastStNag = 0;
+const stWarned = new Set();   // "<day>|<app>|80" or "|100" already announced
+
+function mins(sec) {
+  const m = Math.round((sec || 0) / 60);
+  return m >= 60 ? Math.floor(m / 60) + 'h ' + (m % 60) + 'm' : m + 'm';
+}
+
+function checkScreenTime(st) {
+  lastScreen = st;
+  const limits = st.limits_minutes || {};
+  for (const [app, limit] of Object.entries(limits)) {
+    const used = (st.apps[app] || 0) / 60;
+    const key = st.date + '|' + app;
+    if (used >= limit) {
+      if (!stWarned.has(key + '|100')) {
+        stWarned.add(key + '|100');
+        autoPeek();
+        post('notify', {title: 'Pickle Pet: time check 🥒',
+                        body: app + ' hit ' + Math.round(used) + 'm today (limit ' +
+                              limit + 'm). Future-you says close it.',
+                        sound: 'Sosumi'});
+      }
+      if (Date.now() - lastStNag > 600000) {   // re-nag every 10 min while over
+        lastStNag = Date.now();
+        autoPeek();
+        say('🥒 <b>' + app + ': ' + mins(st.apps[app]) + '</b> today (limit ' +
+            limit + 'm). Close it. Go be happy.', true, 15000);
+      }
+    } else if (used >= limit * 0.8 && !stWarned.has(key + '|80')) {
+      stWarned.add(key + '|80');
+      say('⏳ Heads up: <b>' + app + ' ' + mins(st.apps[app]) + '</b> of your ' +
+          limit + 'm. Wrap it up?', false, 10000);
+    }
+  }
+}
+
+function say(html, bad, ms, long, deliberate = false) {
+  if ((pointerOverPet || comfortQuiet) && !deliberate) return;
+  const b = $('bubble');
+  b.classList.toggle('deliberate', deliberate);
+  b.innerHTML = html;
+  b.classList.toggle('bad', !!bad);
+  b.classList.toggle('long', !!long);
+  b.classList.add('show');
+  clearTimeout(bubbleTimer);
+  bubbleTimer = setTimeout(() => b.classList.remove('show'), ms || 8000);
+}
+
+function post(kind, payload) {
+  if (kind === 'notify' && comfortQuiet) return;
+  try { window.webkit.messageHandlers[kind].postMessage(payload); } catch (e) {}
+}
+
+function shortTitle(t) {
+  t = (t || 'a thread').replace(/^thread:.*$/, 'a delegated task');
+  return t.length > 44 ? t.slice(0, 42) + '…' : t;
+}
+
+async function tick() {
+  await refreshComfort();
+  let data;
+  try {
+    const r = await fetch('/t3.json', {cache: 'no-store'});
+    data = await r.json();
+  } catch (e) { return; }
+
+  const active = data.active || [];
+  const wrap = $('wrap');
+  wrap.classList.toggle('busy', active.length > 0);
+  $('badge').textContent = active.length;
+
+  lastData = data;
+  const fresh = [];
+  for (const run of (data.finished || [])) {
+    if (!seen.has(run.run_id)) {
+      seen.add(run.run_id);
+      if (!first) fresh.push(run);
+    }
+  }
+
+  // Accountability: threads waiting on the user get a notification once,
+  // then a nag bubble every 5 minutes until she answers them.
+  const waits = data.waiting_on_you || [];
+  const newWaits = waits.filter(w => !seenWaits.has(w.id));
+  newWaits.forEach(w => seenWaits.add(w.id));
+  if (!first && newWaits.length) {
+    autoPeek();
+    post('notify', {title: 'A thread needs you',
+                    body: newWaits.map(w => w.title).join('\n'),
+                    sound: 'Funk'});
+  }
+  if (waits.length && Date.now() - lastNag > 300000) {
+    lastNag = Date.now();
+    autoPeek();
+    say('👀 <b>' + waits.length + '</b> waiting on YOU: ' +
+        waits.slice(0, 2).map(w => shortTitle(w.title)).join(' · ') +
+        (waits.length > 2 ? '…' : ''), true, 15000);
+  }
+  first = false;
+
+  try {
+    const s = await fetch('/screentime.json', {cache: 'no-store'});
+    checkScreenTime(await s.json());
+  } catch (e) {}
+
+  // Life reminders, goals, and daily briefs (server fires each at most once a day).
+  try {
+    const r = await fetch('/life.json', {cache: 'no-store'});
+    const l = await r.json();
+    lastLife = l;
+    for (const d of (l.due || [])) {
+      autoPeek();
+      say(d.message, false, d.long ? 30000 : 15000, d.long);
+      if (d.notify) {
+        post('notify', {title: 'Pickle Pet 🥒',
+                        body: d.message.replace(/<[^>]+>/g, '').replace(/<br>/g, '\n'),
+                        sound: 'Glass'});
+      }
+    }
+  } catch (e) {}
+
+  if (fresh.length) {
+    autoPeek();
+    const failures = fresh.filter(r => r.status === 'failed');
+    const done = fresh.filter(r => r.status !== 'failed');
+    wrap.classList.remove('party'); void wrap.offsetWidth;
+    wrap.classList.add('party');
+    if (done.length) {
+      const names = done.map(r => shortTitle(r.title)).join(' · ');
+      say('✅ Run done: <b>' + names + '</b>');
+      post('notify', {title: 'T3 run finished',
+                      body: done.map(r => r.title || 'a thread').join('\n'),
+                      sound: 'Glass'});
+    }
+    if (failures.length) {
+      const names = failures.map(r => shortTitle(r.title)).join(' · ');
+      say('💥 Run failed: <b>' + names + '</b>', true, 12000);
+      post('notify', {title: 'T3 run FAILED',
+                      body: failures.map(r => r.title || 'a thread').join('\n'),
+                      sound: 'Basso'});
+    }
+  } else if (active.length && Math.random() < 0.06) {
+    say(active.length + ' run' + (active.length > 1 ? 's' : '') + ' cooking… I\'m watching them.', false, 4000);
+  }
+
+
+}
+
+// --- tuck / untuck ---------------------------------------------------
+let tucked = false;
+let autoPeekTimer = null;
+
+function setTucked(t, auto) {
+  tucked = t;
+  document.body.classList.toggle('tucked', t);
+  post('tuck', t);
+  if (!auto) { clearTimeout(autoPeekTimer); autoPeekTimer = null; }
+}
+
+function autoPeek() {               // pop out when something needs attention — and stay out
+  if (!comfortQuiet && tucked) setTucked(false, true);
+}
+
+function statusReport() {
+  if (comfortQuiet) { say('Quiet time · Double-click for comfort tools', false, 4000, false, true); return; }
+  const d = lastData || {};
+  const active = (d.active || []).length;
+  const waiting = (d.waiting_on_you || []).length;
+  const summary = waiting ? `${waiting} waiting for you · ${active} running`
+    : active ? `${active} running` : 'All quiet';
+  say(summary + ' · Double-click for details', false, 4000, false, true);
+}
+
+// Hover is quiet: dismiss existing text and suppress automatic bubbles until
+// the pointer leaves. A deliberate click still gives a brief status summary.
+$('wrap').addEventListener('mouseenter', () => {
+  pointerOverPet = true;
+  clearTimeout(bubbleTimer);
+  $('bubble').classList.remove('show');
+});
+$('wrap').addEventListener('mouseleave', () => {
+  pointerOverPet = false;
+  clearTimeout(bubbleTimer);
+  $('bubble').classList.remove('show');
+});
+
+// Click the perch (or the tucked handle) to tuck/untuck; click the pet for a
+// status report; double-click opens the dashboard; a drag only moves it.
+let downX = 0, downY = 0, clickTimer = null;
+document.addEventListener('mousedown', e => { downX = e.screenX; downY = e.screenY; });
+document.addEventListener('click', e => {
+  if (Math.abs(e.screenX - downX) > 5 || Math.abs(e.screenY - downY) > 5) return; // was a drag
+  const onPerch = e.target.id === 'perch';
+  clearTimeout(clickTimer);
+  clickTimer = setTimeout(() => {
+    if (tucked || onPerch) setTucked(!tucked);
+    else statusReport();
+  }, 260);
+});
+document.addEventListener('dblclick', () => {
+  clearTimeout(clickTimer);
+  post('open', 'dashboard');
+});
+
+tick();
+setInterval(tick, 4000);
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "friend",
+  "briefs": { "morning": "09:30", "evening": "21:00" },
+  "recurring": [
+    {
+      "id": "weekly-review",
+      "days": ["Sun"],
+      "time": "19:45",
+      "message": "🧠 Weekly review in 15 minutes — 30 minutes, you know the drill.",
+      "notify": true
+    }
+  ],
+  "oneoff": [
+    {
+      "id": "example-deadline",
+      "date": "2027-01-05",
+      "time": "10:00",
+      "message": "💰 That invoice you keep postponing wants sending this week.",
+      "notify": true
+    }
+  ]
+}

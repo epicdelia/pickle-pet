@@ -1,0 +1,39 @@
+<svg id="pet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" role="img" aria-label="Dr. Dill, a frazzled pickle scientist with copper goggles, wild hair, a lab coat and orange gloves">
+<defs>
+ <linearGradient id="skin" x1="0" x2="1" y2=".3"><stop stop-color="#467d25"/><stop offset=".4" stop-color="#a8d354"/><stop offset=".72" stop-color="#81b63d"/><stop offset="1" stop-color="#4d8527"/></linearGradient>
+ <linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#e7fff1"/><stop offset="1" stop-color="#80c8b4"/></linearGradient>
+ <linearGradient id="coat" x2="1" y2=".4"><stop stop-color="#fff9e5"/><stop offset="1" stop-color="#b8c9b9"/></linearGradient>
+ <linearGradient id="copper" x2="1" y2="1"><stop stop-color="#f3c17f"/><stop offset=".5" stop-color="#b37542"/><stop offset="1" stop-color="#6e442b"/></linearGradient>
+</defs>
+<ellipse class="pet-shadow" cx="153" cy="320" rx="69" ry="11" fill="#132218" opacity=".22"/>
+<g class="scientist" stroke="#283b27" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+ <g class="boot-left"><path d="M111 284l-2 23-13 2q-13 2-11 11h48l-1-35" fill="#5c4739"/><path d="M88 320h46M109 305l17 2m-18-10 17 2" fill="none" stroke="#b89c74" stroke-width="3"/></g>
+ <g class="boot-right"><path d="M167 285l-1 29q3 8 19 8h29q2-13-15-15l-8-23" fill="#5c4739"/><path d="M169 321h44m-41-17 16-2m-16-6 14-2" fill="none" stroke="#b89c74" stroke-width="3"/></g>
+ <g class="arm-right"><path d="M198 206q32-5 39-32l17 7q-2 48-49 51" fill="url(#coat)"/><path d="M232 177l21 9 5-12-21-9z" fill="#afc4b7"/>
+  <path d="M240 167q-6-9-1-13l6 5-5-26q0-9 6-6l7 25 4-23q4-7 8-1l-1 25q8-10 12-4l-9 18q-5 13-17 9z" fill="#e79943"/><path d="m247 157 11 7m-15-4q-4 9 5 12" fill="none" stroke="#a76532" stroke-width="2"/>
+ </g>
+ <g class="arm-left"><path d="M102 202q-38-4-49 25l16 13q13-17 37-14" fill="url(#coat)"/><path d="m51 224 21 13-7 11-21-12z" fill="#afc4b7"/>
+  <path d="M47 234q-16-1-21 8l-2 14q0 7 6 5l4-11q-2 21 5 20l6-17q-1 21 6 17l5-19q6 13 10 7l-3-17z" fill="#e79943"/><path d="m34 244 15 3" fill="none" stroke="#a76532" stroke-width="2"/>
+ </g>
+ <path d="M151 38C108 34 86 66 83 118l-4 95q0 74 66 84 65 5 72-68l-3-93q0-86-63-98z" fill="url(#skin)"/>
+ <path d="M107 78q-18 32-17 88" fill="none" stroke="#d0ec86" stroke-width="7" opacity=".65"/>
+ <g fill="#629331" stroke="#497829" stroke-width="1.5"><ellipse cx="111" cy="68" rx="5" ry="4"/><ellipse cx="181" cy="64" rx="4" ry="6"/><ellipse cx="200" cy="157" rx="5" ry="7"/><ellipse cx="94" cy="174" rx="4" ry="5"/><ellipse cx="167" cy="212" rx="5" ry="4"/><ellipse cx="143" cy="247" rx="4" ry="6"/></g>
+ <g class="hair" fill="#e4ece0"><path d="m113 51-15-23 28 11-4-25 23 21 9-24 12 24 23-17-6 26 24-2-16 18q-37-20-78-9z"/><path d="m129 40 7 7m26-13-3 12" stroke="#9daea0" stroke-width="2"/></g>
+ <path d="M87 104q65-24 125 0l1 16q-63-23-127-1z" fill="#5b4736"/>
+ <g class="goggles">
+  <circle cx="121" cy="112" r="32" fill="url(#copper)"/><circle cx="181" cy="107" r="29" fill="url(#copper)"/>
+  <circle cx="121" cy="112" r="25" fill="url(#glass)" stroke-width="2"/><circle cx="181" cy="107" r="22" fill="url(#glass)" stroke-width="2"/>
+  <path d="M151 106q3-7 5 0" fill="none" stroke-width="5"/>
+  <g class="eyes" stroke="none"><g class="pupils"><ellipse cx="125" cy="114" rx="6" ry="10" fill="#25372d"/><ellipse cx="177" cy="107" rx="5" ry="8" fill="#25372d"/><circle cx="127" cy="111" r="2" fill="#fff"/><circle cx="179" cy="104" r="2" fill="#fff"/></g></g>
+  <g fill="none" stroke="#fff" opacity=".7" stroke-width="3"><path d="m107 98 8-5m-9 14 15-15M169 95l7-4"/></g>
+  <g fill="#fff0c3" stroke="none"><circle cx="121" cy="84" r="2"/><circle cx="121" cy="140" r="2"/><circle cx="181" cy="82" r="2"/><circle cx="181" cy="132" r="2"/></g>
+ </g>
+ <path d="m143 133-5 17q9 7 18 0" fill="#9dc64e"/>
+ <path d="M114 156q18-5 24 4m35-11 15 5" fill="none" stroke="#51732f" stroke-width="2"/>
+ <path class="grin" d="M119 165q30 21 61-4-6 34-30 30-17-1-31-26z" fill="#382e26"/><path class="grin" d="m126 170 10 4 1 9-7-3zm28 7 10-4-1 9-9 3z" fill="#fff4d8" stroke-width="1.5"/>
+ <path class="sleep-mouth" d="M137 176q12-8 24 0" fill="none"/>
+ <path d="m98 194 30 11 20 88q-42 0-57-25z" fill="url(#coat)"/><path d="m196 191-31 15-17 87q42 0 59-28z" fill="url(#coat)"/>
+ <path d="m100 194 27 11-8 14 13 9-7 28m69-65-29 15 9 15-13 9 8 26" fill="none" stroke="#809883" stroke-width="2"/>
+ <path d="m180 234 19-2-1 22q-8 8-17 0z" fill="#e4eddd" stroke-width="2"/>
+ <path d="m185 238-1-14m7 14 1-16" stroke="#ba6b3c" stroke-width="3"/><circle cx="150" cy="233" r="3" fill="#e6c25d"/>
+</g></svg>

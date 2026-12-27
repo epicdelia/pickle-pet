@@ -1,0 +1,7 @@
+{
+  "goals": [
+    { "id": "ship", "title": "Ship 3 things", "cadence": "weekly", "target": 3, "progress": 0 },
+    { "id": "journal", "title": "Journal 4x", "cadence": "weekly", "target": 4, "auto": "journal" },
+    { "id": "big-rock", "title": "Finish the big scary task", "cadence": "once", "due": "2027-01-31", "done": false }
+  ]
+}
